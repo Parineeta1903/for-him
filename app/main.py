@@ -11,7 +11,11 @@ def main():
         if command == "exit":
             break
 
-        sys.stdout.write(f"{command}: command not found\n")
+        if command.startswith("echo "):
+            sys.stdout.write(command[5:] + "\n")
+        else:
+            sys.stdout.write(f"{command}: command not found\n")
+
         sys.stdout.write("$ ")
         sys.stdout.flush()
 
